@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.nyraxi/n1raxi-agent-tools",
+  "title": "N1raxi agent tools",
+  "description": "Apify MCP for N1raxi: Instagram and YouTube transcripts, app reviews, and a public Telegram scraper with comments, search, media and channel stats.",
+  "version": "0.1.0",
+  "websiteUrl": "https://apify.com/n1raxi",
+  "repository": {
+    "url": "https://github.com/Nyraxi/n1raxi-agent-tools",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com/?tools=fetch-actor-details,n1raxi/instagram-reels-transcript-generator,n1raxi/youtube-transcripts-pro,n1raxi/app-reviews-scraper,n1raxi/telegram-channel-scraper&telemetry-enabled=false",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Apify API token as 'Bearer <token>' (Apify Console, Settings > API & Integrations)",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

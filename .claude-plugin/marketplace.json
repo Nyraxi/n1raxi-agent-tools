@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "n1raxi",
+  "owner": {
+    "name": "N1raxi",
+    "url": "https://github.com/Nyraxi"
+  },
+  "description": "N1raxi Actors for AI agents, connected through Apify's hosted MCP server.",
+  "plugins": [
+    {
+      "name": "n1raxi-agent-tools",
+      "source": "./",
+      "description": "MCP access to four public N1raxi Actors: Instagram Reels transcripts, YouTube transcripts, app-store reviews, and a public Telegram scraper with comments, search, media and channel stats.",
+      "version": "0.1.0",
+      "license": "MIT",
+      "author": {
+        "name": "N1raxi"
+      },
+      "homepage": "https://apify.com/n1raxi",
+      "category": "data",
+      "tags": [
+        "apify",
+        "mcp",
+        "transcripts",
+        "instagram-reels",
+        "youtube-transcripts",
+        "app-reviews",
+        "telegram"
+      ]
+    }
+  ]
+}

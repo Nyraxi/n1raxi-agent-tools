@@ -1,0 +1,31 @@
+{
+  "name": "n1raxi-agent-tools",
+  "version": "0.1.0",
+  "description": "MCP access to four public N1raxi Actors on Apify: Instagram Reels transcripts, YouTube transcripts, app-store reviews, and a public Telegram scraper with comments, search, media and channel stats. Requires an Apify API token.",
+  "author": {
+    "name": "N1raxi"
+  },
+  "homepage": "https://apify.com/n1raxi",
+  "mcpServers": {
+    "n1raxi-apify": {
+      "url": "https://mcp.apify.com/?tools=fetch-actor-details,n1raxi/instagram-reels-transcript-generator,n1raxi/youtube-transcripts-pro,n1raxi/app-reviews-scraper,n1raxi/telegram-channel-scraper&telemetry-enabled=false",
+      "headers": {
+        "Authorization": "Bearer ${APIFY_TOKEN}"
+      }
+    }
+  },
+  "skills": "./skills/",
+  "variables": {
+    "type": "object",
+    "properties": {
+      "APIFY_TOKEN": {
+        "type": "string",
+        "title": "Apify API token",
+        "description": "Create one in Apify Console under Settings > API & Integrations."
+      }
+    },
+    "required": [
+      "APIFY_TOKEN"
+    ]
+  }
+}
