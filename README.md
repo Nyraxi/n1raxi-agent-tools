@@ -41,6 +41,8 @@ client a smaller tool list and narrower access. You do not need to deploy a sepa
 | [App Store & Google Play Reviews Scraper: Full History](https://apify.com/n1raxi/app-reviews-scraper) | Unified App Store and Google Play review history: ratings, versions, dates, developer replies, and aggregate rating statistics. |
 | [Telegram Scraper: Keyword Search, Channels, Messages, Comments](https://apify.com/n1raxi/telegram-channel-scraper) | Public Telegram posts, comments, reactions, exact views, media and video downloads; keyword and in-channel word search, channels without a web preview, groups with hidden history, channel statistics, deleted and edited posts, and ad checks. |
 
+On the Apify Free plan, extended Telegram data has a limited daily allowance per Apify user; paid plans include it in every run.
+
 ## Install
 
 Any MCP client that supports Streamable HTTP can use the Server URL directly. The client-specific

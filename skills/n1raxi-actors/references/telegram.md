@@ -47,6 +47,14 @@ mistakes.
   use it only when the user wants the files. A failed download is not charged.
 - `profiles` defaults to false and adds profile rows; `profilePosts` defaults to 50. Related channels
   and posts expand coverage. `relatedPosts` also reaches channels whose public web preview is off.
+- On the Apify Free plan, extended Telegram data has a limited daily allowance per Apify user and
+  resets at 00:00 UTC. It covers exact views and forwards, comments, channels without a public web
+  preview, groups with hidden history, `searchWords`, hashtags, similar channels, media downloads
+  and related channels. The allowance is separate per kind of request: using exact views does not
+  use up the comments or search allowance. Public web data remains available in every run. If the
+  allowance is used, the run returns public web data and a `partial` status row explains it; do
+  not retry expecting that extended feature to work again that UTC day. Paid plans include extended
+  data in every run, within the normal run and daily limits.
 - `automaticProxy` defaults to true and is recommended. It applies only to public web pages; posts and
   media read when a page is hidden or shows only a placeholder are not disabled by turning it off.
   Notification fields (`telegramBotToken`, `telegramChat`) and connectors are unrelated to extraction
