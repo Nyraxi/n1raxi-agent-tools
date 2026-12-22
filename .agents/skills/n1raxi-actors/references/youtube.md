@@ -34,7 +34,9 @@ common failure modes.
 
 Check rows for no-caption or error status instead of assuming a transcript exists. Report
 partial coverage. A filter that excludes every video still ends `SUCCEEDED` with one diagnostic
-row (`status: error`, `error.type: no_videos`, `filtered: 1`, no transcript and no video row);
-do not present that as a transcript. `includeChannelSummary` adds one summary row per channel
+row (`status: error`, `error.type: no_videos`, no transcript and no video row). The excluded-video
+counter is not on that row: read `filtered` from the `SUMMARY` key-value record (it can be greater
+than 1 when several videos were excluded); do not present that diagnostic as a transcript.
+`includeChannelSummary` adds one summary row per channel
 without another transcript charge. Read datasets with `get-dataset-items` and paginate for full
 coverage.
