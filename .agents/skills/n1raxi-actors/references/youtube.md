@@ -25,12 +25,16 @@ common failure modes.
   target language.
 - `includeWords` defaults to false and adds processing and proxy traffic. `outputFormats`
   defaults to `text`, `srt`, `vtt`; request only the formats needed.
-- `cacheTtlDays` defaults to 90; 0 disables the cache and can raise repeat cost. `onlyNew`
-  requires cache TTL above 0; the first run processes all. `negativeCacheDays` defaults to 7.
-  `maxRunSeconds` defaults to 3300.
+- `cacheTtlDays` defaults to 90; 0 disables the transcript cache and can raise repeat cost.
+  `onlyNew` has its own persistent delivery memory independent of cache TTL; the first run
+  processes all. `stateName` optionally names that memory for ad-hoc runs; saved tasks are
+  isolated automatically. `negativeCacheDays` defaults to 7. `maxRunSeconds` defaults to 3300.
 
 ## Output and verification
 
 Check rows for no-caption or error status instead of assuming a transcript exists. Report
-partial coverage. `includeChannelSummary` adds one summary row per channel without another
-transcript charge. Read datasets with `get-dataset-items` and paginate for full coverage.
+partial coverage. A filter that excludes every video still ends `SUCCEEDED` with one diagnostic
+row (`status: error`, `error.type: no_videos`, `filtered: 1`, no transcript and no video row);
+do not present that as a transcript. `includeChannelSummary` adds one summary row per channel
+without another transcript charge. Read datasets with `get-dataset-items` and paginate for full
+coverage.

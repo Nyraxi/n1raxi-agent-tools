@@ -35,5 +35,9 @@ scope. `stateName` is only for sharing task memory between tasks; leave it empty
 
 ## Output and verification
 
-Review rows (plus app details if requested) are read with `get-dataset-items`. Check per-app
-errors. A search that matches no app is not the same as an app with zero reviews.
+The run's default dataset contains review rows: `get-dataset-items` with `runId` returns reviews,
+and their star value is the `rating` field (not `stars`). App details and per-country statuses are
+a separate Apps table: take the `apps` dataset ID from `get-actor-run` and call
+`get-dataset-items` with that `datasetId`. Do not judge app details or ratings from the default
+review dataset alone. Check per-app errors. A search that matches no app is not the same as an
+app with zero reviews.
