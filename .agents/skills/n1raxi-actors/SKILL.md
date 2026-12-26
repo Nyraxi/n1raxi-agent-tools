@@ -13,11 +13,14 @@ Help the user get the result they asked for, accurately and efficiently.
   `n1raxi--instagram-reels-transcript-generator`
 - YouTube videos, Shorts, channels, playlists, search: `n1raxi--youtube-transcripts-pro`
 - App Store and Google Play reviews: `n1raxi--app-reviews-scraper`
-- Telegram channels, groups, posts, comments, word search, media, channel stats and ads: `n1raxi--telegram-channel-scraper`
+- Telegram channels, groups, posts, comments, word search, media, channel stats and ads:
+  `n1raxi--telegram-channel-scraper`
 
 ## Workflow
 
-1. Start with the Actor tool's `inputSchema` in the MCP tool list.
+1. Start with the Actor tool's `inputSchema` in the MCP tool list. If the Actor has no tool of its
+   own there, read its form with `fetch-actor-details` (`output: {inputSchema: true}`) and start it
+   with `call-actor`, by its full name with a slash: `n1raxi/telegram-channel-scraper`.
 2. Use `fetch-actor-details` when you need live pricing or details not covered by the tool schema.
    Request only what you need, for example `output: {pricing: true}`. Ask for `description`,
    `inputSchema`, `outputSchema`, or `readme` when they matter for correctness. Reuse the details
@@ -30,7 +33,11 @@ Help the user get the result they asked for, accurately and efficiently.
 5. Read results with `get-dataset-items`. Request the fields and number of rows needed for the
    task, and fetch further pages when complete coverage is required. Keep unused data out of the
    conversation.
-6. Report the real status and result. Explain errors or missing data. Never invent a transcript,
+6. Read `statusMessage` even when the run `SUCCEEDED`: a run whose input could not be used ends that
+   way too, with `Input error:` and what to fix, and usually no rows. Correct the input and run again.
+   `Ignored:` names input fields the Actor does not have, so the run did not do what they asked for.
+   Take the right names from `inputSchema`, and run again only if the result needs them.
+7. Report the real status and result. Explain errors or missing data. Never invent a transcript,
    field, price, or access.
 
 ## Rules

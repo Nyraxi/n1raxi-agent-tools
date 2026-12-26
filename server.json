@@ -3,7 +3,7 @@
   "name": "io.github.Nyraxi/n1raxi-agent-tools",
   "title": "N1raxi agent tools",
   "description": "Apify MCP for Instagram and YouTube transcripts, app reviews, and public Telegram channels.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "websiteUrl": "https://apify.com/n1raxi",
   "repository": {
     "url": "https://github.com/Nyraxi/n1raxi-agent-tools",

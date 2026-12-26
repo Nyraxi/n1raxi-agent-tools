@@ -10,11 +10,14 @@ mistakes.
   whose history is hidden from non-members can still be read when available.
 - `searchChannels` finds up to 20 matching public channels per entry; `searchMinSubscribers` filters
   them. `hashtags` searches all public Telegram channels for posts with the tag.
-- `searchWords` searches for words or phrases inside the channels listed in `channels`; it needs at
+- `searchWords` searches for words or phrases inside the channels and groups listed in `channels`; it needs at
   least one channel there. It can find older posts beyond the newest batch and returns them in addition
   to the channel feed, with exact views and forwards and `foundBy`. `maxPostsPerChannel` also caps the
   posts per search. Do not confuse `searchWords` with `keywords`: `keywords` filters the posts read
   from the channels, while `searchWords` uses Telegram's in-channel search and can reach older posts.
+- For words in a busy group prefer `searchWords`: `keywords` checks the messages of the depth or
+  period asked, mostly one by one, which can take minutes, while `searchWords` asks Telegram for the
+  matches. Search a hashtag as its own entry.
 - `keywords`/`excludeKeywords`, `from`/`to`, `languages`, and `content` filter posts. `searchDepth`
   defaults to 1000 when filters are set without `from`; with `from`, the entire date range is searched.
 - `output` defaults to `full`; `compact` has about 15 columns per post for lower token use. Request

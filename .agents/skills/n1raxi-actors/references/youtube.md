@@ -32,8 +32,16 @@ common failure modes.
 
 ## Output and verification
 
-Check rows for no-caption or error status instead of assuming a transcript exists. Report
-partial coverage. A filter that excludes every video still ends `SUCCEEDED` with one diagnostic
+The transcript is `text` in `flat` rows and `transcript.text` in `nested` and `compact` ones (the
+title: `title` or `video.title`). `get-dataset-items` skips a name in `fields` that the rows do not
+have, without an error.
+
+Check rows for no-caption or error status instead of assuming a transcript exists, and report
+partial coverage. `no_speech` means that Whisper recognised no speech, not that there is none.
+`caption_warning` marks text that may be wrong and says why; `unclear_minutes` counts the minutes
+whose words could not be confirmed, and their transcription is free.
+
+A filter that excludes every video still ends `SUCCEEDED` with one diagnostic
 row (`status: error`, `error.type: no_videos`, no transcript and no video row). The excluded-video
 counter is not on that row: read `filtered` from the `SUMMARY` key-value record (it can be greater
 than 1 when several videos were excluded); do not present that diagnostic as a transcript.

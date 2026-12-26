@@ -1,6 +1,6 @@
 {
   "name": "n1raxi-agent-tools",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Apify MCP pinned to four public N1raxi actors: Instagram Reels transcripts, YouTube transcripts, app-store reviews, and a public Telegram scraper with comments, search, media and channel stats. Requires an Apify API token.",
   "mcpServers": {
     "n1raxi-apify": {

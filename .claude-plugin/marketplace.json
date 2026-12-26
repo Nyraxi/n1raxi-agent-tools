@@ -11,7 +11,7 @@
       "name": "n1raxi-agent-tools",
       "source": "./",
       "description": "MCP access to four public N1raxi Actors: Instagram Reels transcripts, YouTube transcripts, app-store reviews, and a public Telegram scraper with comments, search, media and channel stats.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "license": "MIT",
       "author": {
         "name": "N1raxi"

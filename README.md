@@ -32,6 +32,19 @@ https://mcp.apify.com/?tools=fetch-actor-details,n1raxi/youtube-transcripts-pro&
 Replace `n1raxi/youtube-transcripts-pro` with any of the four Actor slugs below. This gives that
 client a smaller tool list and narrower access. You do not need to deploy a separate MCP server.
 
+## Use fewer tokens
+
+Many clients load every tool definition into each conversation. The full URL loads all four input
+forms, about 74,000 characters. This one loads about 12,000 and still reaches all four Actors:
+
+```text
+https://mcp.apify.com/?tools=fetch-actor-details,call-actor&telemetry-enabled=false
+```
+
+The client reads one Actor's form with `fetch-actor-details` when it needs it, then starts the
+Actor with `call-actor`, which can also cap the cost of the run (`callOptions.maxTotalChargeUsd`).
+The trade-off is access: `call-actor` can start any Actor your Apify account can, not only these four.
+
 ## Actors
 
 | Actor | What it returns |

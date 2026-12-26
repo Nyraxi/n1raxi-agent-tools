@@ -83,8 +83,9 @@ and the [Actor Terms and Conditions](https://docs.apify.com/legal/actor-terms-an
 
 All four Actors write operational records to N1raxi's private Apify storage. Their fields vary
 by Actor and can include a pseudonymous identifier derived from the Apify user ID, run flags and
-categories, result counts, duration, reported cost, service-health metrics, limited example
-identifiers used in diagnostics, and error messages. These records are used to run, monitor, and
+categories, the run's settings, result counts, duration, reported cost, service-health metrics,
+limited example identifiers used in diagnostics, error messages, and a technical run log in which
+links and names are replaced by short codes. These records are used to run, monitor, and
 support the Actors. Owner alerts sent to N1raxi's private Telegram chat can also quote an example
 app or channel name and error text.
 

@@ -26,9 +26,10 @@ tool schema stays authoritative; this note covers choices, cost controls, and co
   this option is on. `includeOnScreenText` is for video, not photos.
 - `speakerLabels` is separately charged. Extra formats, many translations, larger limits, and
   proxy use can add charges. Check live pricing before a paid run.
-- `useBrowser` defaults to true; profile runs may use browser fallback if a login is needed.
-  `useProxy` defaults to false; enable it if Instagram refuses the IP. `forceRefresh` defaults
-  to false, so cached results can be reused.
+- `useBrowser` defaults to true: a profile whose posts do not show right away is opened in a
+  browser, and `profile-run` is charged only then. `useProxy` defaults to false; turn it on when
+  rows come back as `blocked`. Neither is used on the Apify Free plan. `forceRefresh` defaults to
+  false, so cached results can be reused.
 
 ## Monitoring
 
@@ -42,3 +43,10 @@ Ask for the fields needed for the task, then read `get-dataset-items` in pages w
 is required. Check row-level fields such as `error`, `visualDescriptionError`, and
 `photoTextError`. Report real gaps; do not treat a successful run status as proof every post
 was transcribed.
+
+- `qualityWarning` marks a transcript that may be wrong; the row is free, so say so when you quote it.
+  `possible_gap`: the text covers little of a long video. `unclear_speech`: a bad recording, or two
+  languages in turn.
+- `music_only` and `no_speech` mean that no speech was recognised, not that there is none.
+- When `statusMessage` says Instagram showed fewer posts than asked for (`@natgeo 2 of 10`), tell the
+  user the profile was not read in full.
